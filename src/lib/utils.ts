@@ -7,18 +7,28 @@ export function cn(...inputs: ClassValue[]) {
 
 export const formatPeriod = (period: string) => {
   const [start, end] = period.split(" - ");
-  const startDate = new Date(start).toLocaleString("en-US", {
-    month: "long",
-    year: "numeric",
-  });
-  const endDate =
-    end === "Present"
+  // If both dates are empty, return empty string
+  if (!start && !end) return "";
+
+  const startDate = start
+    ? new Date(start).toLocaleString("en-US", {
+        month: "long",
+        year: "numeric",
+      })
+    : "";
+
+  const endDate = end
+    ? end === "Present"
       ? end
       : new Date(end).toLocaleString("en-US", {
           month: "long",
           year: "numeric",
-        });
-  return `${startDate} - ${endDate}`;
+        })
+    : "";
+
+  if (startDate && endDate) return `${startDate} - ${endDate}`;
+  if (startDate) return startDate;
+  return endDate;
 };
 
 export function portableTextToPlainText(blocks: any[] = []): string {

@@ -75,11 +75,11 @@ export interface Project {
 // Portfolio data
 export const AUTHOR: Author = {
   _id: "author-1",
-  name: "Huzaif Ahmed",
-  initials: "HA",
+  name: "Anvit Naik",
+  initials: "AN",
   avatar: {
     asset: {
-      url: "https://i.pinimg.com/736x/45/c9/30/45c930089bd6991ac39e475423a1bb61.jpg",
+      url: "/Anvit-Naik-Profile-Photo.jpeg",
     },
   },
   description: [
@@ -99,30 +99,35 @@ export const AUTHOR: Author = {
       children: [
         {
           _type: "span",
-          text: "I'm a full-stack developer with expertise in React, Next.js, Node.js, and MongoDB. I love creating modern, responsive web applications with a focus on user experience and performance. Currently working as a Frontend Developer at SelectSkillSet, I bring experience from my previous role as a Full Stack Developer at Tekisky.",
+          text: "Aspiring software developer with interest in full stack and Python development. Focused on building simple, user friendly applications and exploring how frontend and backend technologies work together. Motivated to learn new tools and work on projects that help develop real-world skills.",
         },
       ],
     },
   ],
   location: "India",
-  // All skills from portfolio-8: Frontend (5) + Backend (3) + Tools (4) = 12 skills
   skills: [
-    "Next.js 15",
-    "React",
-    "TailwindCSS",
+    "C",
+    "Python",
     "JavaScript",
-    "Framer Motion",
+    "SQL",
+    "HTML",
+    "CSS",
+    "React",
     "Node.js",
-    "MongoDB",
-    "Express.js",
     "VS Code",
-    "Postman",
-    "Photoshop",
     "Git",
+    "GitHub",
+    "Postman",
+    "MySQL",
+    "MongoDB",
+    "Full Stack Web Development",
+    "Frontend & Backend",
+    "Basic Networking",
   ],
   social: {
-    github: "https://github.com/huzaifahmedz",
-    email: "dev.huzaif@gmail.com",
+    github: "https://github.com/anvitnaik",
+    linkedin: "https://www.linkedin.com/in/anvitnaik18/",
+    email: "anvitnaik18@gmail.com",
   },
 };
 
@@ -186,26 +191,54 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
 ];
 
 export const EDUCATION: Education[] = [
-  // Add your education details here if needed
+  {
+    _id: "edu-1",
+    school: "M.H.P.S Kujalli",
+    degree: "Primary Education",
+    startDate: "",
+    endDate: "",
+  },
+  {
+    _id: "edu-2",
+    school: "Pragati Vidyalaya Muroor",
+    degree: "High School",
+    startDate: "",
+    endDate: "",
+  },
+  {
+    _id: "edu-3",
+    school: "H.B.P.U Nellikeri",
+    degree: "Pre-University / College",
+    startDate: "",
+    endDate: "",
+  },
+  {
+    _id: "edu-4",
+    school: "Alvas Institute of Engineering and Technology",
+    degree: "B.E. Electronics and Communication",
+    startDate: "",
+    endDate: "",
+  },
 ];
 
-// Only 4 projects with images from portfolio-8
 export const PROJECTS: Project[] = [
   {
     _id: "project-1",
-    title: "AI-Powered Code Review Assistant",
+    title: "Plant Disease Detection and Pesticide Spraying Robot using IoT",
     description: [
       {
         _type: "block",
         children: [
           {
             _type: "span",
-            text: "An intelligent code review platform that uses machine learning to analyze pull requests, detect bugs, suggest optimizations, and enforce coding standards. Features real-time collaboration, automated testing integration, and comprehensive security scanning.",
+            text: "Developed a CNN-based model with transfer learning for accurate plant disease detection from leaf images. Integrated IoT sensors (temperature, humidity, soil moisture) via ESP32 for real-time monitoring and automated irrigation. Created a mobile-controlled robot for targeted pesticide spraying, improving efficiency and sustainability.",
           },
         ],
       },
     ],
-    technologies: ["Python", "TensorFlow", "React", "FastAPI", "PostgreSQL", "Docker"],
+    startDate: "2025",
+    endDate: "Present",
+    technologies: ["Python", "TensorFlow", "CNN", "OpenCV", "ESP32", "IoT"],
     image: {
       asset: {
         url: "/projects/project-1.webp",
@@ -214,7 +247,7 @@ export const PROJECTS: Project[] = [
     links: [
       {
         title: "Source Code",
-        url: "#",
+        url: "https://github.com/anvitnaik/Plant-Disease-Detection",
         type: "code",
       },
       {
@@ -226,19 +259,21 @@ export const PROJECTS: Project[] = [
   },
   {
     _id: "project-2",
-    title: "Real-time Collaborative Whiteboard",
+    title: "Attendance Management System",
     description: [
       {
         _type: "block",
         children: [
           {
             _type: "span",
-            text: "A next-generation collaborative whiteboard platform with infinite canvas, real-time synchronization, and advanced drawing tools. Supports video conferencing, screen sharing, and export to multiple formats. Built for remote teams and educators.",
+            text: "Developed a full-stack web application to manage and record student attendance using React, Node.js and MongoDB. Implemented user registration with role selection (student or teacher) and secure login using username and password. Stored user and attendance data in a database and verified application functionality using Postman.",
           },
         ],
       },
     ],
-    technologies: ["TypeScript", "WebRTC", "Socket.io", "Canvas API", "Node.js", "Redis"],
+    startDate: "2024",
+    endDate: "2024",
+    technologies: ["React", "Node.js", "MongoDB", "JavaScript", "Postman"],
     image: {
       asset: {
         url: "/projects/project-2.webp",
@@ -259,19 +294,21 @@ export const PROJECTS: Project[] = [
   },
   {
     _id: "project-3",
-    title: "Blockchain Voting System",
+    title: "Todo List Application",
     description: [
       {
         _type: "block",
         children: [
           {
             _type: "span",
-            text: "A secure, transparent, and decentralized voting platform built on Ethereum. Features smart contract-based voting, anonymous ballots, real-time result tracking, and immutable audit trails. Ensures election integrity through cryptographic verification.",
+            text: "A full-featured todo list application with add, edit, delete, and mark complete functionality. Built with React for a smooth user experience and local storage for data persistence. Features include task filtering, priority levels, and a clean, intuitive interface.",
           },
         ],
       },
     ],
-    technologies: ["Solidity", "Web3.js", "React", "Ethereum", "IPFS", "MetaMask"],
+    startDate: "2024",
+    endDate: "2024",
+    technologies: ["React", "JavaScript", "HTML", "CSS", "Local Storage"],
     image: {
       asset: {
         url: "/projects/project-3.webp",
@@ -280,31 +317,33 @@ export const PROJECTS: Project[] = [
     links: [
       {
         title: "Source Code",
-        url: "#",
+        url: "https://github.com/anvitnaik/gupio-todo-list",
         type: "code",
       },
       {
         title: "Live Demo",
-        url: "#",
+        url: "https://anvit-to-do-list.netlify.app",
         type: "demo",
       },
     ],
   },
   {
     _id: "project-4",
-    title: "Cloud Infrastructure Dashboard",
+    title: "Netflix Clone",
     description: [
       {
         _type: "block",
         children: [
           {
             _type: "span",
-            text: "A comprehensive cloud management platform for monitoring, managing, and optimizing multi-cloud infrastructure. Features real-time metrics, cost analysis, automated scaling, and security compliance monitoring across AWS, Azure, and GCP.",
+            text: "A responsive Netflix clone application built with HTML, CSS, and JavaScript, featuring a modern UI and user-friendly interface. Includes smooth animations, carousel components, and a design similar to the original Netflix platform.",
           },
         ],
       },
     ],
-    technologies: ["Go", "Kubernetes", "Grafana", "Prometheus", "Terraform", "React"],
+    startDate: "2024",
+    endDate: "2024",
+    technologies: ["HTML", "CSS", "JavaScript"],
     image: {
       asset: {
         url: "/projects/project-4.webp",
@@ -313,12 +352,12 @@ export const PROJECTS: Project[] = [
     links: [
       {
         title: "Source Code",
-        url: "#",
+        url: "https://github.com/anvitnaik/Netflix-Clone",
         type: "code",
       },
       {
         title: "Live Demo",
-        url: "#",
+        url: "https://netflix-clone-self-omega.vercel.app",
         type: "demo",
       },
     ],

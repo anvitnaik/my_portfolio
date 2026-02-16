@@ -32,13 +32,9 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: portableTextToPlainText(author.description!),
     icons: {
-      icon: author.avatar?.asset?.url 
-        ? [{ url: author.avatar.asset.url, type: "image/jpeg", sizes: "any" }]
-        : "/favicon.ico",
-      shortcut: author.avatar?.asset?.url || "/favicon.ico",
-      apple: author.avatar?.asset?.url
-        ? [{ url: author.avatar.asset.url, type: "image/jpeg" }]
-        : "/favicon.ico",
+      icon: "/Gemini_Generated_Image_glydc0glydc0glyd.png",
+      shortcut: "/Gemini_Generated_Image_glydc0glydc0glyd.png",
+      apple: "/Gemini_Generated_Image_glydc0glydc0glyd.png",
     },
     openGraph: {
       title: author.name ?? "",

@@ -4,16 +4,13 @@ import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { CinematicSection } from "@/components/cinematic-section";
 import { portableTextToPlainText } from "@/lib/utils";
-import {
-  getAuthorData,
-  getEducation,
-  getProjects,
-  getWorkExperience,
-} from "@/lib/data";
+import { getAuthorData, getProjects } from "@/lib/data";
 import { PortableText } from "@portabletext/react";
 import Link from "next/link";
+import { FileText, Download } from "lucide-react";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -21,10 +18,8 @@ export const dynamic = "force-static";
 export const revalidate = 604800; // 1 week
 
 export default async function Page() {
-  const [author, work, education, projects] = await Promise.all([
+  const [author, projects] = await Promise.all([
     getAuthorData(),
-    getWorkExperience(),
-    getEducation(),
     getProjects(),
   ]);
 
@@ -71,47 +66,7 @@ export default async function Page() {
           </div>
         </BlurFade>
       </section>
-      <section id="work">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 className="text-xl font-bold">Work Experience</h2>
-          </BlurFade>
-          {work.map((item, id) => (
-            <BlurFade key={item._id} delay={BLUR_FADE_DELAY * 6 + id * 0.05}>
-              <ResumeCard
-                key={item._id}
-                logoUrl={item.logo?.asset?.url ?? ""}
-                altText={item.company ?? ""}
-                title={item.company ?? ""}
-                subtitle={item.title ?? ""}
-                href={item.url ?? ""}
-                period={`${item.startDate} - ${item.endDate ?? "Present"}`}
-                description={portableTextToPlainText(item.description!)}
-              />
-            </BlurFade>
-          ))}
-        </div>
-      </section>
-      <section id="education">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 7}>
-            <h2 className="text-xl font-bold">Education</h2>
-          </BlurFade>
-          {education.map((item, id) => (
-            <BlurFade key={item._id} delay={BLUR_FADE_DELAY * 8 + id * 0.05}>
-              <ResumeCard
-                key={item._id}
-                href={item.url ?? ""}
-                logoUrl={item.logo?.asset?.url ?? ""}
-                altText={item.school ?? ""}
-                title={item.school ?? ""}
-                subtitle={item.degree ?? ""}
-                period={`${item.startDate} - ${item.endDate}`}
-              />
-            </BlurFade>
-          ))}
-        </div>
-      </section>
+      {/* Education section removed */}
       <section id="skills">
         <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 9}>
@@ -167,6 +122,40 @@ export default async function Page() {
           </div>
         </div>
       </section>
+      <section id="resume">
+        <div className="mx-auto w-full max-w-2xl">
+          <BlurFade delay={BLUR_FADE_DELAY * 14}>
+            <h2 className="text-xl font-bold mb-4">Resume</h2>
+          </BlurFade>
+          <BlurFade delay={BLUR_FADE_DELAY * 15}>
+            <a
+              href="/Anvit_resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block"
+            >
+              <Card className="cursor-pointer transition-all hover:shadow-lg hover:scale-[1.02] border-2">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <div className="rounded-full bg-foreground/10 p-3">
+                        <FileText className="h-6 w-6 text-foreground" />
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-semibold">View My Resume</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Click to open my resume PDF in a new tab
+                        </p>
+                      </div>
+                    </div>
+                    <Download className="h-5 w-5 text-muted-foreground" />
+                  </div>
+                </CardContent>
+              </Card>
+            </a>
+          </BlurFade>
+        </div>
+      </section>
       <section id="contact">
         <div className="grid items-center justify-center gap-4 px-4 text-center md:px-6 w-full py-12">
           <BlurFade delay={BLUR_FADE_DELAY * 16}>
@@ -184,8 +173,8 @@ export default async function Page() {
                   className="text-blue-500 hover:underline"
                 >
                   send me an email
-                </Link>{" "}
-                or reach out on{" "}
+                </Link>
+                , reach out on{" "}
                 <Link
                   href={author.social?.github ?? ""}
                   className="text-blue-500 hover:underline"
@@ -194,6 +183,15 @@ export default async function Page() {
                 >
                   GitHub
                 </Link>
+                , or connect on{" "}
+                <Link
+                  href={author.social?.linkedin ?? ""}
+                  className="text-blue-500 hover:underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn
+                </Link>
                 . I&apos;ll respond whenever I can.
               </p>
             </div>
@@ -201,9 +199,7 @@ export default async function Page() {
         </div>
       </section>
       <footer className="pb-12 sm:pb-6 text-center text-xs text-muted-foreground">
-        <p>
-          Built with Next.js and Tailwind CSS.
-        </p>
+        <p>© Anvit Naik. All rights reserved.</p>
       </footer>
     </main>
   );
