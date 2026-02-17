@@ -259,21 +259,21 @@ export const PROJECTS: Project[] = [
   },
   {
     _id: "project-2",
-    title: "Attendance Management System",
+    title: "Attendance Management System 2025",
     description: [
       {
         _type: "block",
         children: [
           {
             _type: "span",
-            text: "Developed a full-stack web application to manage and record student attendance using React, Node.js and MongoDB. Implemented user registration with role selection (student or teacher) and secure login using username and password. Stored user and attendance data in a database and verified application functionality using Postman.",
+            text: "Built a full-stack Attendance Management System using Node.js, Express.js, MongoDB, HTML, and CSS. Implemented student management and daily attendance tracking features. Designed RESTful APIs and tested backend functionality using Postman.",
           },
         ],
       },
     ],
     startDate: "2024",
     endDate: "2024",
-    technologies: ["React", "Node.js", "MongoDB", "JavaScript", "Postman"],
+    technologies: ["Node.js", "Express.js", "MongoDB", "HTML", "CSS", "Postman"],
     image: {
       asset: {
         url: "/projects/project-2.webp",
@@ -282,12 +282,12 @@ export const PROJECTS: Project[] = [
     links: [
       {
         title: "Source Code",
-        url: "#",
+        url: "https://github.com/anvitnaik/Attendance-Management-System",
         type: "code",
       },
       {
         title: "Live Demo",
-        url: "#",
+        url: "https://attendancemanagementproject.vercel.app",
         type: "demo",
       },
     ],
